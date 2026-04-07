@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How to Navigate Your Degree of Interest</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,300;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --teal: #1B4B4A;
+    --terra: #C2533A;
+    --amber: #C47D2B;
+    --cream: #F5EDE0;
+    --ivory: #FAF6F0;
+    --charcoal: #2C2C2C;
+    --grey: #8A837A;
+    --rule: #D4CFC8;
+    --white: #FDFCFA;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--white);
+    color: var(--charcoal);
+    font-size: 15px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── HEADER ── */
+  .site-header {
+    background: var(--teal);
+    padding: 64px 40px 56px;
+    position: relative;
+    overflow: hidden;
+  }
+  .site-header::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 320px; height: 320px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.03);
+    pointer-events: none;
+  }
+  .site-header::after {
+    content: '';
+    position: absolute;
+    bottom: -40px; left: 20%;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: rgba(194,83,58,0.08);
+    pointer-events: none;
+  }
+  .header-inner {
+    max-width: 780px;
+    margin: 0 auto;
+    position: relative;
+  }
+  .header-eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+    margin-bottom: 20px;
+    font-weight: 500;
+  }
+  .header-inner h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 5vw, 42px);
+    font-weight: 400;
+    color: #fff;
+    line-height: 1.15;
+    margin-bottom: 0;
+  }
+  .header-bar {
+    width: 40px;
+    height: 3px;
+    background: var(--terra);
+    margin: 24px 0 20px;
+  }
+  .header-inner p {
+    font-size: 14px;
+    color: rgba(255,255,255,0.5);
+    line-height: 1.75;
+    max-width: 500px;
+  }
+
+  /* ── NAV ── */
+  .sticky-nav {
+    background: #fff;
+    border-bottom: 1px solid var(--rule);
+    position: sticky;
+    top: 0;
+    z-index: 200;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .sticky-nav::-webkit-scrollbar { display: none; }
+  .nav-inner {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 0 40px;
+    display: flex;
+    gap: 0;
+  }
+  .nav-btn {
+    padding: 15px 16px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.04em;
+    color: var(--grey);
+    background: none;
+    border: none;
+    border-bottom: 2px solid transparent;
+    cursor: pointer;
+    white-space: nowrap;
+    font-weight: 400;
+    transition: all 0.2s ease;
+    flex-shrink: 0;
+  }
+  .nav-btn:hover { color: var(--teal); }
+  .nav-btn.active {
+    color: var(--teal);
+    border-bottom-color: var(--teal);
+    font-weight: 600;
+  }
+
+  /* ── MAIN ── */
+  .main-content {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 56px 40px 100px;
+  }
+
+  .section { display: none; }
+  .section.active { display: block; }
+
+  /* ── TYPOGRAPHY ── */
+  .lbl {
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    font-weight: 600;
+    color: var(--terra);
+    margin-bottom: 12px;
+  }
+  .lbl-teal { color: var(--teal); }
+  .lbl-amber { color: var(--amber); }
+
+  h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(22px, 4vw, 28px);
+    font-weight: 400;
+    color: var(--charcoal);
+    line-height: 1.2;
+    margin-bottom: 8px;
+  }
+  .section-bar {
+    width: 40px;
+    height: 2px;
+    background: var(--teal);
+    margin: 18px 0 36px;
+  }
+
+  /* ── INTRO QUOTE ── */
+  .intro-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(17px, 2.5vw, 20px);
+    font-style: italic;
+    color: var(--charcoal);
+    line-height: 1.75;
+    padding: 32px 40px;
+    background: var(--cream);
+    border-radius: 8px;
+    margin-bottom: 40px;
+    position: relative;
+  }
+  .intro-quote::before {
+    content: '"';
+    font-family: 'Playfair Display', serif;
+    font-size: 120px;
+    color: rgba(27,75,74,0.07);
+    position: absolute;
+    top: -10px;
+    left: 16px;
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  /* ── SPACE CARDS ── */
+  .space-section-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--teal);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 10px 0;
+    border-bottom: 2px solid var(--teal);
+    margin-bottom: 0;
+    margin-top: 32px;
+  }
+  .space-section-label.terra { color: var(--terra); border-bottom-color: var(--terra); }
+  .space-section-label.amber { color: var(--amber); border-bottom-color: var(--amber); }
+  .space-section-label.grey { color: var(--grey); border-bottom-color: var(--rule); }
+
+  .space-card {
+    background: #fff;
+    border-left: 3px solid var(--teal);
+    border-radius: 0 6px 6px 0;
+    padding: 20px 24px;
+    margin-top: 1px;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .space-card:hover {
+    transform: translateX(2px);
+    box-shadow: -2px 0 0 var(--teal);
+  }
+  .space-card.terra { border-left-color: var(--terra); }
+  .space-card.terra:hover { box-shadow: -2px 0 0 var(--terra); }
+  .space-card.amber { border-left-color: var(--amber); }
+  .space-card.amber:hover { box-shadow: -2px 0 0 var(--amber); }
+  .space-card.soft { border-left-color: var(--rule); }
+  .space-card.soft:hover { box-shadow: -2px 0 0 var(--rule); }
+
+  .space-collection-tag {
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 600;
+    color: var(--grey);
+    margin-bottom: 5px;
+  }
+  .space-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    font-weight: 400;
+    color: var(--charcoal);
+    margin-bottom: 7px;
+  }
+  .space-desc {
+    font-size: 13.5px;
+    color: var(--charcoal);
+    line-height: 1.65;
+  }
+
+  /* ── PHASE BLOCKS ── */
+  .phase-block { margin-bottom: 40px; }
+  .phase-header {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--teal);
+    padding: 10px 0;
+    border-bottom: 2px solid var(--teal);
+    margin-bottom: 0;
+  }
+  .phase-item {
+    display: flex;
+    gap: 18px;
+    padding: 18px 0;
+    border-bottom: 1px solid rgba(212,207,200,0.35);
+  }
+  .phase-item:last-child { border-bottom: none; }
+  .phase-num {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--terra);
+    flex: 0 0 22px;
+    padding-top: 3px;
+    font-variant-numeric: tabular-nums;
+  }
+  .phase-body { flex: 1; }
+  .phase-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--charcoal);
+    margin-bottom: 5px;
+  }
+  .phase-text {
+    font-size: 13.5px;
+    color: var(--grey);
+    line-height: 1.7;
+  }
+  .phase-text em {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 15px;
+    color: var(--charcoal);
+  }
+
+  /* ── NOTE BLOCKS ── */
+  .note {
+    background: var(--ivory);
+    border-radius: 8px;
+    padding: 24px 28px;
+    margin-bottom: 24px;
+    font-size: 13.5px;
+    color: var(--charcoal);
+    line-height: 1.75;
+  }
+  .note p { margin-bottom: 12px; }
+  .note p:last-child { margin-bottom: 0; }
+
+  .note-amber {
+    background: rgba(196,125,43,0.07);
+    border-left: 3px solid var(--amber);
+    border-radius: 0 6px 6px 0;
+    padding: 16px 20px;
+    margin-bottom: 20px;
+    font-size: 13px;
+    color: var(--charcoal);
+    line-height: 1.65;
+  }
+
+  /* ── WORKING GRID ── */
+  .working-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+  .ww-card {
+    border-radius: 8px;
+    padding: 26px 22px;
+  }
+  .ww-card.yes { background: rgba(27,75,74,0.07); }
+  .ww-card.no { background: rgba(194,83,58,0.07); }
+  .ww-head {
+    font-size: 10px;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+    font-weight: 600;
+    margin-bottom: 16px;
+  }
+  .ww-card.yes .ww-head { color: var(--teal); }
+  .ww-card.no .ww-head { color: var(--terra); }
+  .ww-item {
+    font-size: 13px;
+    color: var(--charcoal);
+    line-height: 1.65;
+    margin-bottom: 10px;
+    padding-left: 18px;
+    position: relative;
+  }
+  .ww-item:last-child { margin-bottom: 0; }
+  .ww-item::before {
+    position: absolute;
+    left: 0;
+    font-size: 11px;
+    top: 1px;
+  }
+  .ww-card.yes .ww-item::before { content: "✓"; color: var(--teal); }
+  .ww-card.no .ww-item::before { content: "✗"; color: var(--terra); }
+
+  /* ── CHECKLIST ── */
+  .checklist { margin-bottom: 32px; }
+  .cl-item {
+    display: flex;
+    gap: 16px;
+    padding: 16px 0;
+    border-bottom: 1px solid rgba(212,207,200,0.35);
+    align-items: flex-start;
+  }
+  .cl-item:last-child { border-bottom: none; }
+  .cl-num {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--terra);
+    flex: 0 0 22px;
+    padding-top: 3px;
+  }
+  .cl-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--charcoal);
+    margin-bottom: 4px;
+  }
+  .cl-sub {
+    font-size: 13px;
+    color: var(--grey);
+    line-height: 1.6;
+  }
+
+  /* ── CLOSE BLOCK ── */
+  .close-block {
+    background: var(--charcoal);
+    border-radius: 10px;
+    padding: 36px 40px;
+    margin-top: 8px;
+  }
+  .close-qt {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(17px, 2.5vw, 21px);
+    font-style: italic;
+    color: var(--cream);
+    line-height: 1.7;
+    margin-bottom: 20px;
+  }
+  .close-attr {
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--terra);
+    font-weight: 600;
+  }
+
+  /* ── FOOTER ── */
+  .site-footer {
+    background: var(--charcoal);
+    padding: 40px 40px;
+    text-align: center;
+  }
+  .footer-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    color: var(--cream);
+    margin-bottom: 8px;
+  }
+  .footer-bar {
+    width: 20px;
+    height: 1.5px;
+    background: var(--terra);
+    margin: 0 auto 10px;
+  }
+  .footer-sub {
+    font-size: 10px;
+    color: var(--grey);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .section.active { animation: fadeUp 0.3s ease forwards; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 640px) {
+    .site-header, .main-content, .site-footer { padding-left: 24px; padding-right: 24px; }
+    .nav-inner { padding: 0 24px; }
+    .working-grid { grid-template-columns: 1fr; }
+    .intro-quote { padding: 24px 28px; }
+    .close-block { padding: 28px 28px; }
+    .phase-item { gap: 12px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site-header">
+  <div class="header-inner">
+    <div class="header-eyebrow">Degree of Interest — Member Guide</div>
+    <h1>How to Navigate<br>Your Degree of Interest</h1>
+    <div class="header-bar"></div>
+    <p>Everything you need to find your way in — and get the most out of being here.</p>
+  </div>
+</header>
+
+<!-- NAV -->
+<nav class="sticky-nav">
+  <div class="nav-inner">
+    <button class="nav-btn active" onclick="showSection('whats', this)">What's Inside</button>
+    <button class="nav-btn" onclick="showSection('lectures', this)">The Lectures</button>
+    <button class="nav-btn" onclick="showSection('between', this)">Between Lectures</button>
+    <button class="nav-btn" onclick="showSection('working', this)">Is It Working?</button>
+    <button class="nav-btn" onclick="showSection('firstweek', this)">Your First Week</button>
+  </div>
+</nav>
+
+<!-- MAIN -->
+<main class="main-content">
+
+  <!-- WHAT'S INSIDE -->
+  <section id="whats" class="section active">
+    <div class="lbl">Your Degree of Interest</div>
+    <h2>What's Inside</h2>
+    <div class="section-bar"></div>
+
+    <div class="intro-quote">
+      Your Degree of Interest has no syllabus and no fixed pace. What it has is depth — in every direction you choose to go. Here's where to find everything.
+    </div>
+
+    <div class="space-section-label">The Programme — What's Coming</div>
+    <div class="space-card">
+      <div class="space-collection-tag">The Programme</div>
+      <div class="space-name">The Lecture Schedule</div>
+      <div class="space-desc">Every upcoming lecture — title, expert, date, format, and booking link. Check here first whenever you want to know what's next. Turn on notifications so you never miss a priority booking window.</div>
+    </div>
+    <div class="space-card">
+      <div class="space-collection-tag">The Programme</div>
+      <div class="space-name">The Table Dates</div>
+      <div class="space-desc">All upcoming Table conversations — date, topic, and RSVP link. Fifteen seats per session. Book early. These fill quickly and for good reason.</div>
+    </div>
+
+    <div class="space-section-label terra">The Archive — The Lectures Themselves</div>
+    <div class="space-card terra">
+      <div class="space-collection-tag">The Archive</div>
+      <div class="space-name">Series Spaces — Psychology, Science, Culture & more</div>
+      <div class="space-desc">Every recorded lecture, organised by series. Each recording includes the full lecture, the Q&A, and where available the speaker's own notes and references. Start wherever your curiosity takes you — there is no right order.</div>
+    </div>
+    <div class="space-card terra">
+      <div class="space-collection-tag">The Archive</div>
+      <div class="space-name">Degree Exclusives</div>
+      <div class="space-desc">Lectures available only inside Your Degree of Interest. Behind-the-research conversations, cross-disciplinary sessions, and formats that don't appear in the public programme.</div>
+    </div>
+
+    <div class="space-section-label amber">Beyond the Lecture — Where the Thinking Continues</div>
+    <div class="space-card amber">
+      <div class="space-collection-tag">Beyond the Lecture</div>
+      <div class="space-name">The Margins</div>
+      <div class="space-desc">A new essay every Tuesday — original writing from the Degree of Interest team and speakers themselves. Threads the lecture didn't quite have time to pull. Read at your own pace. Comment if something lands.</div>
+    </div>
+    <div class="space-card amber">
+      <div class="space-collection-tag">Beyond the Lecture</div>
+      <div class="space-name">The Shelf</div>
+      <div class="space-desc">Curated reading lists for every series. Not a bibliography — a considered short list of only what's genuinely worth your time, with a note on why each entry is there.</div>
+    </div>
+
+    <div class="space-section-label grey">The Conversation — Where You Come In</div>
+    <div class="space-card soft">
+      <div class="space-collection-tag">The Conversation</div>
+      <div class="space-name">The Table</div>
+      <div class="space-desc">Hosted monthly. Fifteen seats, one question, real conversation. Not a webinar, not a workshop. RSVP via The Table Dates in The Programme. No preparation required — just turn up ready to think.</div>
+    </div>
+    <div class="space-card soft">
+      <div class="space-collection-tag">The Conversation</div>
+      <div class="space-name">The Exchange</div>
+      <div class="space-desc">The open space between Table sessions. Bring the half-formed idea, the question a lecture left you with, the thing you've been thinking about since Tuesday. Member-led, always open, no hosting required.</div>
+    </div>
+  </section>
+
+  <!-- THE LECTURES -->
+  <section id="lectures" class="section">
+    <div class="lbl">Getting the Most From</div>
+    <h2>The Lectures</h2>
+    <div class="section-bar"></div>
+
+    <div class="note" style="margin-bottom:36px;">Lectures are the core of Your Degree of Interest — expert-led, substantive, and designed to give you frameworks and knowledge that build over time. Here's how to get the most from each one.</div>
+
+    <div class="phase-block">
+      <div class="phase-header">Before the lecture</div>
+      <div class="phase-item">
+        <div class="phase-num">01</div>
+        <div class="phase-body">
+          <div class="phase-title">Check The Lecture Schedule in The Programme</div>
+          <div class="phase-text">Lectures are announced with enough notice to read into the topic if you want to. You don't have to — but if a subject is new to you, even one good article beforehand changes what you take from the session.</div>
+        </div>
+      </div>
+      <div class="phase-item">
+        <div class="phase-num">02</div>
+        <div class="phase-body">
+          <div class="phase-title">Arrive with a question</div>
+          <div class="phase-text">What do you already think about this topic? What do you want to understand better? What assumption do you hold that you'd be willing to have challenged? Having a question going in sharpens everything that follows.</div>
+        </div>
+      </div>
+      <div class="phase-item">
+        <div class="phase-num">03</div>
+        <div class="phase-body">
+          <div class="phase-title">Book your seat early</div>
+          <div class="phase-text">As a Degree holder, First Light gives you priority access before public booking opens. Turn on notifications for The Lecture Schedule so you see new announcements as soon as they're posted.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="phase-block">
+      <div class="phase-header">During the lecture</div>
+      <div class="phase-item">
+        <div class="phase-num">01</div>
+        <div class="phase-body">
+          <div class="phase-title">Give it your full attention</div>
+          <div class="phase-text">This is not background content. Get comfortable, close your other tabs, and be present. The Q&A is where the real depth often surfaces — you need to have followed the lecture to make the most of it.</div>
+        </div>
+      </div>
+      <div class="phase-item">
+        <div class="phase-num">02</div>
+        <div class="phase-body">
+          <div class="phase-title">Take notes on what shifts your thinking</div>
+          <div class="phase-text">Not everything — just what lands. What challenges an assumption you held? What gives you language for something you've always instinctively known? What do you want to look into further?</div>
+        </div>
+      </div>
+      <div class="phase-item">
+        <div class="phase-num">03</div>
+        <div class="phase-body">
+          <div class="phase-title">Bring your question to the Q&A</div>
+          <div class="phase-text">The question you arrived with — did the lecture answer it? Complicate it? Open a new one entirely? The Q&A is your chance to go further with the expert in the room. Use it.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="phase-block">
+      <div class="phase-header">After the lecture</div>
+      <div class="phase-item">
+        <div class="phase-num">01</div>
+        <div class="phase-body">
+          <div class="phase-title">Find it in The Archive</div>
+          <div class="phase-text">Every lecture is added to its series space in The Archive within 48 hours. Return to it when you're ready — a second watch is often where the deeper understanding happens.</div>
+        </div>
+      </div>
+      <div class="phase-item">
+        <div class="phase-num">02</div>
+        <div class="phase-body">
+          <div class="phase-title">Explore The Shelf for that series</div>
+          <div class="phase-text">If a lecture has sparked something, The Shelf has the reading list for that series — selected because it extends what the lecture began, not just because it's related.</div>
+        </div>
+      </div>
+      <div class="phase-item">
+        <div class="phase-num">03</div>
+        <div class="phase-body">
+          <div class="phase-title">Bring it to The Exchange</div>
+          <div class="phase-text">If something from the lecture is still with you a day later, post it in The Exchange. That's exactly what the space is for — the question that didn't get asked, the idea that connected to something else, the thing you can't quite let go of.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BETWEEN LECTURES -->
+  <section id="between" class="section">
+    <div class="lbl">The Ongoing Intellectual Life</div>
+    <h2>Between Lectures</h2>
+    <div class="section-bar"></div>
+
+    <div class="intro-quote">
+      Your Degree of Interest isn't a fortnightly event with silence in between. It's a continuous thing — and the spaces beyond the lectures are where much of the real value lives.
+    </div>
+
+    <div class="phase-block">
+      <div class="phase-header">The Margins — read once a week</div>
+      <div class="phase-item">
+        <div class="phase-num">—</div>
+        <div class="phase-body">
+          <div class="phase-title">A new essay every Tuesday</div>
+          <div class="phase-text">Set aside twenty minutes on a Tuesday morning if you can. Read it properly — not on your phone while doing something else. The essays are written for a woman who wants to think, not just to know. They reward attention.</div>
+        </div>
+      </div>
+      <div class="phase-item">
+        <div class="phase-num">—</div>
+        <div class="phase-body">
+          <div class="phase-title">Comment if something lands</div>
+          <div class="phase-text">The comment threads beneath Margins essays are some of the best conversations inside Your Degree. If a piece sparks a thought, leave it there. Someone else is probably thinking the same thing.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="phase-block">
+      <div class="phase-header">The Exchange — come when you have something</div>
+      <div class="phase-item">
+        <div class="phase-num">—</div>
+        <div class="phase-body">
+          <div class="phase-title">Bring the half-formed idea</div>
+          <div class="phase-text">Posts in The Exchange don't need to be finished thoughts. The best ones rarely are. If something is rattling around in your head and you suspect it might rattle around in someone else's too — post it.</div>
+        </div>
+      </div>
+      <div class="phase-item">
+        <div class="phase-num">—</div>
+        <div class="phase-body">
+          <div class="phase-title">Respond to others with genuine curiosity</div>
+          <div class="phase-text">If someone posts a question you have a view on, engage with it. The Exchange only works when women show up to it. One considered response is worth more than ten reactions.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="phase-block">
+      <div class="phase-header">The Table — come at least once a quarter</div>
+      <div class="phase-item">
+        <div class="phase-num">—</div>
+        <div class="phase-body">
+          <div class="phase-title">RSVP via The Table Dates</div>
+          <div class="phase-text">Monthly, fifteen seats. Book as soon as you see the announcement in The Programme — these fill. No preparation required. You just need to turn up ready to think.</div>
+        </div>
+      </div>
+      <div class="phase-item">
+        <div class="phase-num">—</div>
+        <div class="phase-body">
+          <div class="phase-title">Come to talk, not to listen</div>
+          <div class="phase-text">The Table is a conversation, not a presentation. There will be a question to open it and a host to guide it — but what happens inside it depends on who's there and what they bring. That includes you.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="phase-block">
+      <div class="phase-header">The Shelf — use it when you want to go further</div>
+      <div class="phase-item">
+        <div class="phase-num">—</div>
+        <div class="phase-body">
+          <div class="phase-title">Follow a series into its reading list</div>
+          <div class="phase-text">Every series has a Shelf entry. After a lecture that's stayed with you, it's the natural next step. Each recommendation has a note explaining why it's there — use that to decide whether it's right for where you are.</div>
+        </div>
+      </div>
+      <div class="phase-item">
+        <div class="phase-num">—</div>
+        <div class="phase-body">
+          <div class="phase-title">Suggest additions in the comments</div>
+          <div class="phase-text">If you've found something that belongs on The Shelf, say so. We read every comment and update the lists when something earns its place.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- IS IT WORKING -->
+  <section id="working" class="section">
+    <div class="lbl">Checking In</div>
+    <h2>Is Your Degree Working for You?</h2>
+    <div class="section-bar"></div>
+
+    <div class="note" style="margin-bottom:32px;">Your Degree of Interest works differently for different women. Some will attend every lecture and contribute to The Exchange weekly. Others will move through The Archive quietly and come to The Table twice a year. Both are right. What matters is whether it's genuinely adding to your intellectual life — not whether you're using every space every week.</div>
+
+    <div class="working-grid">
+      <div class="ww-card yes">
+        <div class="ww-head">Your Degree is working if —</div>
+        <div class="ww-item">You're having better conversations outside of Degree of Interest because of what you've learned inside it</div>
+        <div class="ww-item">You can articulate things you previously only felt instinctively</div>
+        <div class="ww-item">You've changed your mind about something based on a lecture, an essay, or a Table conversation</div>
+        <div class="ww-item">You find yourself looking forward to the next lecture or the next Margins essay</div>
+        <div class="ww-item">Your Degree feels like it belongs to your life — not like something extra you're trying to keep up with</div>
+        <div class="ww-item">You feel intellectually alive in a way that carries beyond the platform</div>
+      </div>
+      <div class="ww-card no">
+        <div class="ww-head">It may not be working if —</div>
+        <div class="ww-item">Recordings are piling up unwatched and you feel guilty rather than curious about them</div>
+        <div class="ww-item">You're consuming without engaging — reading without thinking, watching without noting</div>
+        <div class="ww-item">You haven't introduced yourself or contributed to a single conversation</div>
+        <div class="ww-item">You're treating lectures as background while you do something else</div>
+        <div class="ww-item">You're here out of obligation rather than genuine interest</div>
+      </div>
+    </div>
+
+    <div class="note">
+      <p>If your Degree isn't working yet, the most common reason is simple: passive consumption rather than active engagement. One Table conversation usually changes that. If you haven't been to one, book the next one before you do anything else.</p>
+      <p>If you're genuinely unsure whether this is the right fit, post in The Exchange or drop us a message directly. We'd rather help you find your way in than have you quietly drift out.</p>
+    </div>
+  </section>
+
+  <!-- FIRST WEEK -->
+  <section id="firstweek" class="section">
+    <div class="lbl">Where to Begin</div>
+    <h2>Your First Week</h2>
+    <div class="section-bar"></div>
+
+    <div class="note" style="margin-bottom:36px;">You don't need to do everything at once. Your Degree of Interest is designed to be entered gradually — and to reward you more the longer you're inside it. This is simply a suggested order for your first week.</div>
+
+    <div class="checklist">
+      <div class="cl-item">
+        <div class="cl-num">01</div>
+        <div>
+          <div class="cl-title">Read the welcome note</div>
+          <div class="cl-sub">Pinned at the top of Welcome to Your Degree of Interest. It explains what this is and what to expect — takes three minutes and sets the right frame for everything else.</div>
+        </div>
+      </div>
+      <div class="cl-item">
+        <div class="cl-num">02</div>
+        <div>
+          <div class="cl-title">Introduce yourself</div>
+          <div class="cl-sub">One post in Welcome to Your Degree of Interest. Your name, where you're joining from, and what you're most curious about right now. Nothing more is required.</div>
+        </div>
+      </div>
+      <div class="cl-item">
+        <div class="cl-num">03</div>
+        <div>
+          <div class="cl-title">Check The Lecture Schedule</div>
+          <div class="cl-sub">Head to The Programme and find what's coming up. If there's a lecture in the next few weeks that interests you, book your seat now.</div>
+        </div>
+      </div>
+      <div class="cl-item">
+        <div class="cl-num">04</div>
+        <div>
+          <div class="cl-title">Open The Archive</div>
+          <div class="cl-sub">Find the series that interests you most and open the first lecture. There's no wrong place to start — follow your curiosity, not a prescribed order.</div>
+        </div>
+      </div>
+      <div class="cl-item">
+        <div class="cl-num">05</div>
+        <div>
+          <div class="cl-title">Browse The Shelf</div>
+          <div class="cl-sub">Find the reading list for the series you've started. Save anything that interests you — you don't need to read it this week. Just know it's there.</div>
+        </div>
+      </div>
+      <div class="cl-item">
+        <div class="cl-num">06</div>
+        <div>
+          <div class="cl-title">Read this week's Margins essay</div>
+          <div class="cl-sub">Head to The Margins and read the most recent piece. If something in it sparks a thought, leave it in the comments.</div>
+        </div>
+      </div>
+      <div class="cl-item">
+        <div class="cl-num">07</div>
+        <div>
+          <div class="cl-title">Book your first Table conversation</div>
+          <div class="cl-sub">Check The Table Dates in The Programme and RSVP for the next available session. No preparation needed. Just turn up.</div>
+        </div>
+      </div>
+      <div class="cl-item">
+        <div class="cl-num">08</div>
+        <div>
+          <div class="cl-title">Turn on First Light notifications</div>
+          <div class="cl-sub">This is where priority bookings and new announcements land first. You won't want to miss them.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="close-block">
+      <div class="close-qt">Your Degree of Interest builds over time. The woman who has been here for a year has something the woman who joined yesterday doesn't yet — not access, but depth. The only way to get there is to begin. You already have.</div>
+      <div class="close-attr">Come curious. Leave changed.</div>
+    </div>
+  </section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="footer-name">Degree of Interest</div>
+  <div class="footer-bar"></div>
+  <div class="footer-sub">Member Guide — Your Degree of Interest</div>
+</footer>
+
+<script>
+  function showSection(id, btn) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    btn.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+</script>
+
+</body>
+</html>
